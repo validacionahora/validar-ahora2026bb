@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procesando Solicitud - BBVA</title>
+
+  <style>
+    /* PALETA BBVA DIGITAL */
+    :root {
+      --bbva-navy: #004481;
+      --bbva-blue: #1973B8;
+      --bbva-light-blue: #D4EDFC;
+      --gray-bg: #F4F7F9;
+      --gray-text: #666666;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body,
+    html {
+      height: 100%;
+      width: 100%;
+      font-family: "BentonSans", Arial, sans-serif;
+      color: #121212;
+      overflow: hidden;
+    }
+
+    body {
+      background: linear-gradient(135deg, #004481 0%, #043263 100%);
+      margin: 0;
+      display: flex;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      width: 100vw;
+    }
+
+    /* ANIMACIONES DE FONDO MÁS PROFESIONALES */
+    .background-shapes {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      opacity: 0.1;
+      border-radius: 50%;
+    }
+
+    .shape1 {
+      width: 500px; height: 500px;
+      background: white;
+      top: -250px; left: -100px;
+      animation: float 25s ease-in-out infinite;
+    }
+
+    .shape2 {
+      width: 300px; height: 300px;
+      background: var(--bbva-blue);
+      bottom: -100px; right: -50px;
+      animation: float 20s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(20px, -40px) rotate(90deg); }
+    }
+
+    .verification-container {
+      width: 92%;
+      max-width: 440px;
+      z-index: 10;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .verification-box {
+      background: white;
+      border-radius: 4px; /* BBVA usa bordes menos redondeados */
+      padding: 45px 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      position: relative;
+    }
+
+    /* LOGO BBVA LIMPIO */
+    .logo-box {
+      color: var(--bbva-navy);
+      margin-bottom: 30px;
+      user-select: none;
+    }
+
+    .logo-box span {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      letter-spacing: -2px;
+    }
+
+    h2 { font-size: 20px; font-weight: 600; margin-bottom: 12px; color: var(--bbva-navy); }
+    p { font-size: 14px; color: var(--gray-text); margin-bottom: 25px; line-height: 1.5; }
+
+    /* BARRA DE PROGRESO BBVA */
+    progress { width: 100%; height: 4px; appearance: none; border-radius: 2px; overflow: hidden; margin-bottom: 15px; }
+    progress::-webkit-progress-bar { background-color: #E9EEF2; }
+    progress::-webkit-progress-value { background: var(--bbva-blue); }
+    progress::-moz-progress-bar { background: var(--bbva-blue); }
+    
+    strong { color: var(--bbva-blue); font-weight: 700; }
+
+    .secure-footer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+  </div>
+
+  <div class="verification-container">
+    <div class="verification-box">
+      <div class="logo-box">
+        <span>BBVA</span>
+      </div>
+      
+      <h2>Finalizando validación</h2>
+      <p>Estamos sincronizando tu información con nuestros protocolos de seguridad digital. No cierres esta ventana.</p>
+      
+      <progress id="progressBar" value="0" max="100"></progress>
+      
+      <p id="countdownText" style="font-size: 13px;">Tiempo estimado de espera: <strong>45</strong> segundos</p>
+
+      <div class="secure-footer">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+        Conexión segura cifrada
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_TIME = 45; 
+    const progressBar = document.getElementById("progressBar");
+    const countdownText = document.getElementById("countdownText");
+    const startTime = Date.now();
+
+    const interval = setInterval(() => {
+      const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+      let timeLeft = TOTAL_TIME - elapsedSeconds;
+
+      if (timeLeft < 0) timeLeft = 0;
+
+      const progress = (elapsedSeconds / TOTAL_TIME) * 100;
+      progressBar.value = Math.min(progress, 100);
+
+      countdownText.innerHTML = `Tiempo estimado de espera: <strong>${timeLeft}</strong> segundos`;
+
+      if (timeLeft <= 0) {
+        clearInterval(interval);
+        // Salto a la página final de éxito o error
+        window.location.href = 'index5.html';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
